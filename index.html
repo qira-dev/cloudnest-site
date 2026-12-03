@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudNest — Unified Multi-Cloud Encrypted Storage for Android</title>
+  <meta name="description" content="Pool Google Drive, Dropbox, OneDrive, pCloud, and MEGA into one private, encrypted archive directly on your Android device." />
+  <style>
+    :root {
+      --bg: #F7F8FA; --surface: #FFFFFF; --text: #0F172A; --muted: #475569;
+      --border: #E2E8F0; --primary: #2563EB; --primary-soft: #EFF6FF; --success: #10B981;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B1220; --surface: #111A2E; --text: #F1F5F9; --muted: #94A3B8;
+        --border: #1E293B; --primary: #6EA8FE; --primary-soft: rgba(110,168,254,.12); --success: #34D399;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 0.95rem;
+    }
+    .links { display: flex; gap: 20px; font-size: 0.95rem; }
+    .hero { padding: 68px 0 48px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .lead { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 36px 0 56px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px;
+    }
+    .card h2 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .providers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .badge {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 14px; font-size: 0.9rem; font-weight: 600; color: var(--text);
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem;
+    }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <span class="logo">CN</span>
+        <span>CloudNest</span>
+      </a>
+      <nav class="links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="mailto:dev@qiranow.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill"><span class="dot"></span> Local-First · Zero Central Servers</div>
+      <h1>One Private Archive Across All Your Clouds</h1>
+      <p class="lead">
+        CloudNest for Android unifies your Google Drive, Dropbox, OneDrive, pCloud, and MEGA accounts
+        into a single encrypted storage pool. Your tokens stay sealed inside Android Keystore and your
+        files move directly between your phone and your own cloud accounts.
+      </p>
+      <div class="providers">
+        <span class="badge">Google Drive</span>
+        <span class="badge">Dropbox</span>
+        <span class="badge">OneDrive</span>
+        <span class="badge">pCloud</span>
+        <span class="badge">MEGA</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Direct Device-to-Cloud Transfers</h2>
+        <p>CloudNest never proxies your files through third-party servers. Uploads, chunk routing, mirroring, and downloads happen directly between your device and your connected cloud storage providers.</p>
+      </article>
+      <article class="card">
+        <h2>Hardware-Backed Security</h2>
+        <p>Provider OAuth tokens and session keys are encrypted locally with Android Keystore AES-GCM, and your archive is protected by a PBKDF2-SHA256 unlock gate (210,000 iterations).</p>
+      </article>
+      <article class="card">
+        <h2>Smart Storage Pooling &amp; Mirroring</h2>
+        <p>Large files split cleanly across accounts with automatic space-aware routing, optional dual-copy chunk mirroring, background foreground transfers, and instant local metadata backups.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 QiraDev · CloudNest (<code>com.qiradev.cloudnest</code>)</span>
+      <span>
+        <a href="/privacy">Privacy Policy</a> ·
+        <a href="/terms">Terms of Service</a> ·
+        <a href="mailto:dev@qiranow.com">dev@qiranow.com</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
