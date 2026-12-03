@@ -1,126 +1,314 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CloudNest — Unified Multi-Cloud Encrypted Storage for Android</title>
-  <meta name="description" content="Pool Google Drive, Dropbox, OneDrive, pCloud, and MEGA into one private, encrypted archive directly on your Android device." />
-  <style>
-    :root {
-      --bg: #F7F8FA; --surface: #FFFFFF; --text: #0F172A; --muted: #475569;
-      --border: #E2E8F0; --primary: #2563EB; --primary-soft: #EFF6FF; --success: #10B981;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0B1220; --surface: #111A2E; --text: #F1F5F9; --muted: #94A3B8;
-        --border: #1E293B; --primary: #6EA8FE; --primary-soft: rgba(110,168,254,.12); --success: #34D399;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6;
-    }
-    a { color: var(--primary); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 10;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--text); }
-    .logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563EB, #3B82F6);
-      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 0.95rem;
-    }
-    .links { display: flex; gap: 20px; font-size: 0.95rem; }
-    .hero { padding: 68px 0 48px; text-align: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--primary-soft); color: var(--primary);
-      border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .lead { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 36px 0 56px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 22px;
-    }
-    .card h2 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .providers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
-    .badge {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 14px; font-size: 0.9rem; font-weight: 600; color: var(--text);
-    }
-    footer {
-      border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem;
-    }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  </style>
+  <title>CloudNest — Unified Multi-Cloud Encrypted Storage</title>
+  <meta name="description" content="Pool Google Drive, Dropbox, OneDrive, pCloud, and MEGA into one private, encrypted archive on Android or your own self-hosted server." />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script defer src="/assets/app.js"></script>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
+  <div class="bg-aurora" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="site-header">
+    <div class="wrap nav-inner">
       <a class="brand" href="/">
-        <span class="logo">CN</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        </span>
         <span>CloudNest</span>
       </a>
-      <nav class="links">
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="mailto:dev@qiranow.com">Contact</a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#platforms">Android &amp; Web</a>
+        <a href="#faq">FAQ</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
       </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="btn btn-primary desktop-cta" href="https://github.com/qira-dev/CloudNest" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-drawer-open aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="pill"><span class="dot"></span> Local-First · Zero Central Servers</div>
-      <h1>One Private Archive Across All Your Clouds</h1>
-      <p class="lead">
-        CloudNest for Android unifies your Google Drive, Dropbox, OneDrive, pCloud, and MEGA accounts
-        into a single encrypted storage pool. Your tokens stay sealed inside Android Keystore and your
-        files move directly between your phone and your own cloud accounts.
+  <!-- Slide-Out Mobile Sidebar Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="drawer" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <span class="brand">
+        <span class="brand-mark" style="width:30px;height:30px;border-radius:9px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        </span>
+        CloudNest
+      </span>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#how-it-works" data-drawer-close>How it works <span>→</span></a>
+      <a href="#features" data-drawer-close>Features <span>→</span></a>
+      <a href="#platforms" data-drawer-close>Android &amp; Self-Hosted <span>→</span></a>
+      <a href="#faq" data-drawer-close>FAQ <span>→</span></a>
+      <a href="/privacy">Privacy Policy <span>→</span></a>
+      <a href="/terms">Terms of Service <span>→</span></a>
+    </nav>
+    <div class="drawer-footer">
+      <a class="btn btn-primary" href="https://github.com/qira-dev/CloudNest" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="btn btn-secondary" href="mailto:dev@qiranow.com">dev@qiranow.com</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero + Interactive Live Storage Pool -->
+    <section class="hero wrap">
+      <div class="eyebrow reveal" data-delay="0">
+        <span class="pulse-dot"></span>
+        <span>Zero Central Servers · Hardware-Backed Encryption</span>
+      </div>
+      <h1 class="reveal" data-delay="70">
+        One Private Archive Across <span class="gradient-text">All Your Clouds</span>
+      </h1>
+      <p class="hero-sub reveal" data-delay="140">
+        Unify Google Drive, Dropbox, OneDrive, pCloud, and MEGA into a single encrypted storage pool.
+        Run natively on Android or self-host via Docker — your files never touch a third-party proxy.
       </p>
-      <div class="providers">
-        <span class="badge">Google Drive</span>
-        <span class="badge">Dropbox</span>
-        <span class="badge">OneDrive</span>
-        <span class="badge">pCloud</span>
-        <span class="badge">MEGA</span>
+      <div class="hero-cta reveal" data-delay="200">
+        <a class="btn btn-primary" href="#platforms">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Get CloudNest
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/qira-dev/CloudNest" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          Open-Source Repo
+        </a>
+      </div>
+
+      <!-- Interactive Live Storage Pool Card -->
+      <div class="pool-card reveal" data-delay="260">
+        <div class="pool-top">
+          <div>
+            <div class="pool-label">Live Unified Storage Pool Preview</div>
+            <div class="pool-total">
+              <strong id="pool-total-gb">52 GB</strong>
+              <span id="pool-count">5 connected clouds · 1 unified archive</span>
+            </div>
+          </div>
+          <div class="pool-hint">Click providers below to simulate pooling</div>
+        </div>
+        <div id="pool-bar" class="pool-bar" aria-label="Pooled storage breakdown"></div>
+        <div class="provider-chips">
+          <button type="button" class="p-chip active" data-name="Google Drive" data-gb="15" data-color="#2563EB" style="--chip-color:#2563EB">
+            <span class="p-dot"></span> Google Drive <span class="p-gb">15 GB</span>
+          </button>
+          <button type="button" class="p-chip active" data-name="MEGA" data-gb="20" data-color="#EF4444" style="--chip-color:#EF4444">
+            <span class="p-dot"></span> MEGA <span class="p-gb">20 GB</span>
+          </button>
+          <button type="button" class="p-chip active" data-name="pCloud" data-gb="10" data-color="#10B981" style="--chip-color:#10B981">
+            <span class="p-dot"></span> pCloud <span class="p-gb">10 GB</span>
+          </button>
+          <button type="button" class="p-chip active" data-name="OneDrive" data-gb="5" data-color="#0EA5E9" style="--chip-color:#0EA5E9">
+            <span class="p-dot"></span> OneDrive <span class="p-gb">5 GB</span>
+          </button>
+          <button type="button" class="p-chip active" data-name="Dropbox" data-gb="2" data-color="#6366F1" style="--chip-color:#6366F1">
+            <span class="p-dot"></span> Dropbox <span class="p-gb">2 GB</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <article class="card">
-        <h2>Direct Device-to-Cloud Transfers</h2>
-        <p>CloudNest never proxies your files through third-party servers. Uploads, chunk routing, mirroring, and downloads happen directly between your device and your connected cloud storage providers.</p>
-      </article>
-      <article class="card">
-        <h2>Hardware-Backed Security</h2>
-        <p>Provider OAuth tokens and session keys are encrypted locally with Android Keystore AES-GCM, and your archive is protected by a PBKDF2-SHA256 unlock gate (210,000 iterations).</p>
-      </article>
-      <article class="card">
-        <h2>Smart Storage Pooling &amp; Mirroring</h2>
-        <p>Large files split cleanly across accounts with automatic space-aware routing, optional dual-copy chunk mirroring, background foreground transfers, and instant local metadata backups.</p>
-      </article>
+    <!-- How It Works (3-Step Pipeline) -->
+    <section id="how-it-works" class="section wrap">
+      <div class="section-head reveal">
+        <div class="section-kicker">Architecture</div>
+        <h2>Direct device-to-cloud, zero middleman</h2>
+        <p>Every byte stays under your control from the moment you pick a file to the moment you restore it.</p>
+      </div>
+      <div class="pipeline">
+        <article class="step-card reveal" data-delay="0">
+          <div class="step-num">01</div>
+          <h3>Smart Local Chunking</h3>
+          <p>Small files upload whole without overhead; large files split cleanly into configurable chunks (32–256 MiB) with SHA-256 integrity hashes.</p>
+        </article>
+        <article class="step-card reveal" data-delay="90">
+          <div class="step-num">02</div>
+          <h3>Hardware-Backed Keys</h3>
+          <p>OAuth tokens and MEGA session keys are sealed in Android Keystore AES-GCM, behind a 210,000-round PBKDF2-SHA256 unlock gate.</p>
+        </article>
+        <article class="step-card reveal" data-delay="180">
+          <div class="step-num">03</div>
+          <h3>Space-Aware Routing &amp; Mirroring</h3>
+          <p>Chunks route directly to your healthiest accounts with the most free quota — with optional dual-copy mirroring across sibling accounts.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section id="features" class="section wrap">
+      <div class="section-head reveal">
+        <div class="section-kicker">Built for Reliability</div>
+        <h2>Everything you need in one cohesive archive</h2>
+        <p>Engineered for real mobile networks, multi-gigabyte uploads, and zero-trust privacy.</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card reveal" data-delay="0">
+          <div class="bento-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Zero Central Servers</h3>
+          <p>QiraDev never hosts your files, metadata, or tokens. Your archive index lives locally in encrypted private storage.</p>
+        </article>
+        <article class="bento-card reveal" data-delay="60">
+          <div class="bento-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          </div>
+          <h3>Resilient Background Queue</h3>
+          <p>Screen-off foreground transfers, Wi-Fi-only policies, automatic stuck-job recovery, and pause/resume controls.</p>
+        </article>
+        <article class="bento-card reveal" data-delay="120">
+          <div class="bento-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          </div>
+          <h3>Dual-Copy Mirroring</h3>
+          <p>Optionally write a redundant second copy of every chunk to another account so a single provider outage never stops you.</p>
+        </article>
+        <article class="bento-card reveal" data-delay="180">
+          <div class="bento-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Live Health Diagnostics</h3>
+          <p>Per-account health verdicts, live connection probes, reservation counters, and instant quota refresh from one dashboard.</p>
+        </article>
+        <article class="bento-card reveal" data-delay="240">
+          <div class="bento-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          </div>
+          <h3>Safe Trash Retention</h3>
+          <p>Deleted items wait safely in Trash for your chosen retention window (7–30 days) with 1-tap restore before cloud purge.</p>
+        </article>
+        <article class="bento-card reveal" data-delay="300">
+          <div class="bento-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Portable Local Backups</h3>
+          <p>Export your archive index snapshot anytime and restore your entire folder tree onto a new phone in seconds.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Platform Switcher: Android APK vs Self-Hosted Web/Docker -->
+    <section id="platforms" class="section wrap">
+      <div class="section-head reveal">
+        <div class="section-kicker">One Ecosystem</div>
+        <h2>Choose Android Native or Self-Hosted Web</h2>
+        <p>Use CloudNest directly on your phone or deploy the open-source web + WebDAV server on your own machine.</p>
+      </div>
+      <div class="platform-box reveal">
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-android" role="tab">Android App (Native)</button>
+          <button type="button" class="tab-btn" data-tab="tab-web" role="tab">Self-Hosted Web &amp; Docker</button>
+        </div>
+
+        <div id="tab-android" class="tab-panel active">
+          <div>
+            <h3>CloudNest for Android</h3>
+            <p style="color:var(--text-muted);margin-top:8px;">Native Jetpack Compose app (<code>com.qiradev.cloudnest</code>) built for Android 8.0–15+ with Material 3 Light &amp; Dark themes and full Bengali + English support.</p>
+            <ul class="check-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Google Drive, Dropbox, OneDrive, pCloud &amp; MEGA direct login</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Share files directly from any Android app into CloudNest</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Hardware Android Keystore AES-GCM token vault</li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:dev@qiranow.com?subject=CloudNest%20Android%20Release">Contact for Beta / Release</a>
+          </div>
+          <div class="code-box">
+            <div class="code-top"><span>Android Package Metadata</span><span>SDK 26–35</span></div>
+            <pre>Package:  com.qiradev.cloudnest
+Version:  1.0.0
+Auth:     OAuth 2.0 PKCE + MEGA Direct
+Redirect: cloudnest://oauth
+Vault:    Android Keystore AES-256-GCM
+Unlock:   PBKDF2-SHA256 (210,000 rounds)</pre>
+          </div>
+        </div>
+
+        <div id="tab-web" class="tab-panel">
+          <div>
+            <h3>CloudNest Self-Hosted Server (v1.0.0)</h3>
+            <p style="color:var(--text-muted);margin-top:8px;">Open-source Node 24 + SQLite platform with Zero-Trust encryption, Recovery Kit, Integrity Scrubber, File Versioning, and WebDAV mount support.</p>
+            <ul class="check-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Single Docker container via GHCR — zero external database required</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Mount your pooled cloud storage on desktop via WebDAV</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Automated integrity scrubber &amp; DevOps webhook alerts</li>
+            </ul>
+            <a class="btn btn-primary" href="https://github.com/qira-dev/CloudNest" target="_blank" rel="noopener">Open GitHub Repository</a>
+          </div>
+          <div class="code-box">
+            <div class="code-top">
+              <span>Quick Start (Docker)</span>
+              <button type="button" class="copy-btn" data-copy="docker run -d --name cloudnest -p 3000:3000 -v cloudnest_data:/app/data ghcr.io/qira-dev/cloudnest:latest">Copy</button>
+            </div>
+            <pre>docker run -d --name cloudnest \
+  -p 3000:3000 \
+  -v cloudnest_data:/app/data \
+  ghcr.io/qira-dev/cloudnest:latest</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="section wrap">
+      <div class="section-head reveal">
+        <div class="section-kicker">Questions</div>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>Does CloudNest ever see or store my files on QiraDev servers?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a"><p>No. CloudNest operates without any central file server or account database. Transfers happen directly between your device and the cloud providers you connect, and tokens stay sealed inside Android Keystore.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Which Google Drive permissions does CloudNest request?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a"><p>Only the minimal, non-sensitive <code>drive.file</code> scope, which limits access strictly to files and folders created by CloudNest inside its <code>CloudNest Data</code> folder — never your unrelated personal Drive files.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>What happens if I disconnect an account or switch phones?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a-wrap"><div class="faq-a"><p>Disconnecting immediately wipes encrypted tokens from your device while leaving your cloud objects intact. Before switching phones, export a metadata backup from <strong>Settings → Export backup</strong> and restore it on your new device.</p></div></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
       <span>© 2026 QiraDev · CloudNest (<code>com.qiradev.cloudnest</code>)</span>
-      <span>
-        <a href="/privacy">Privacy Policy</a> ·
-        <a href="/terms">Terms of Service</a> ·
+      <div class="foot-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="https://github.com/qira-dev/CloudNest" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:dev@qiranow.com">dev@qiranow.com</a>
-      </span>
+      </div>
     </div>
   </footer>
 </body>
